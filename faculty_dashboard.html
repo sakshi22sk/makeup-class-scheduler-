@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Faculty Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/static.css') }}">
+</head>
+<body>
+
+<h1 class="page-title">Faculty Dashboard</h1>
+
+<div class="glass-card form-card">
+  <form method="POST" action="/makeup/create">
+    <input name="title" placeholder="Class Title" required>
+    <input name="course_code" placeholder="Course Code" required>
+    <button class="btn-primary">Generate Code</button>
+  </form>
+</div>
+
+<h2 class="section-title">Your Classes</h2>
+
+<div class="card-grid">
+  {% for c in classes %}
+  <div class="glass-card">
+    <div class="card-title">
+      {{ c.title }} ({{ c.course_code }})
+    </div>
+
+    <div class="card-meta">
+      🔐 Code: <strong>{{ c.remedial_code }}</strong><br>
+      👥 Students Attended: {{ attendance_map[c.id] }}
+    </div>
+
+    <span class="badge badge-purple">Active</span>
+  </div>
+  {% endfor %}
+</div>
+
+</body>
+</html>
